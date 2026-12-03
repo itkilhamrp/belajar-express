@@ -1,0 +1,247 @@
+{
+  "info": {
+    "name": "Belajar Express - REST API Mahasiswa",
+    "description": "Koleksi Postman untuk menguji seluruh endpoint CRUD (GET, POST, PUT, DELETE) pada REST API Mahasiswa (10 data awal) beserta verifikasi HTTP status code.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Root - Halo Mahasiswa (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code adalah 200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Response berisi Halo, Mahasiswa!', () => pm.expect(pm.response.text()).to.eql('Halo, Mahasiswa!'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "2. GET Semua Mahasiswa - 10 Data Awal (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code adalah 200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Response berformat JSON', () => pm.response.to.be.json);",
+              "pm.test('Jumlah data awal minimal 10', () => pm.expect(pm.response.json().jumlah).to.be.at.least(10));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/mahasiswa"
+      }
+    },
+    {
+      "name": "3. GET Mahasiswa by ID = 1 (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code adalah 200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Data memiliki ID 1', () => pm.expect(pm.response.json().data.id).to.eql(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/mahasiswa/1"
+      }
+    },
+    {
+      "name": "4. GET Mahasiswa Tidak Ada (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code adalah 404 Not Found', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/mahasiswa/999"
+      }
+    },
+    {
+      "name": "5. POST Tambah Mahasiswa Baru - ID 11 (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code adalah 201 Created', () => pm.response.to.have.status(201));",
+              "pm.test('Data baru berhasil dibuat', () => pm.expect(pm.response.json().data.nama).to.eql('Rina Kartika'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Rina Kartika\",\n  \"aktif\": true,\n  \"matkul\": [\"Pemrograman Web\", \"Basis Data\"]\n}"
+        },
+        "url": "{{baseUrl}}/mahasiswa"
+      }
+    },
+    {
+      "name": "6. POST Data Tidak Valid - Tanpa Nama (400 Bad Request)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code adalah 400 Bad Request', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"aktif\": true\n}"
+        },
+        "url": "{{baseUrl}}/mahasiswa"
+      }
+    },
+    {
+      "name": "7. PUT Update Mahasiswa ID = 1 (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code adalah 200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Nama berhasil diperbarui', () => pm.expect(pm.response.json().data.nama).to.eql('Sari Dewi'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Sari Dewi\",\n  \"aktif\": true,\n  \"matkul\": [\"Pemrograman Web\", \"Basis Data\", \"Jaringan Komputer\"]\n}"
+        },
+        "url": "{{baseUrl}}/mahasiswa/1"
+      }
+    },
+    {
+      "name": "8. PUT Mahasiswa Tidak Ada (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code adalah 404 Not Found', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Anonim\"\n}"
+        },
+        "url": "{{baseUrl}}/mahasiswa/999"
+      }
+    },
+    {
+      "name": "9. DELETE Hapus Mahasiswa ID = 11 (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code adalah 200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/mahasiswa/11"
+      }
+    },
+    {
+      "name": "10. DELETE Mahasiswa Tidak Ada (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code adalah 404 Not Found', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/mahasiswa/999"
+      }
+    }
+  ]
+}
