@@ -88,12 +88,14 @@ describe("REST API Mahasiswa (Node.js + Express.js)", () => {
     assert.equal(res.body, "Halo, Mahasiswa!");
   });
 
-  it("GET /mahasiswa mengembalikan seluruh data mahasiswa (200 OK)", async () => {
+  it("GET /mahasiswa mengembalikan seluruh 10 data awal mahasiswa (200 OK)", async () => {
     const res = await request("GET", "/mahasiswa");
     assert.equal(res.status, 200);
     assert.equal(res.body.status, "sukses");
-    assert.equal(res.body.jumlah, 1);
+    assert.equal(res.body.jumlah, 10);
+    assert.equal(res.body.data.length, 10);
     assert.equal(res.body.data[0].nama, "Sari");
+    assert.equal(res.body.data[9].nama, "Joko Susilo");
   });
 
   it("GET /mahasiswa/:id mengembalikan satu mahasiswa yang valid (200 OK)", async () => {
@@ -115,16 +117,16 @@ describe("REST API Mahasiswa (Node.js + Express.js)", () => {
     assert.equal(res.body.status, "gagal");
   });
 
-  it("POST /mahasiswa menambahkan data baru (201 Created)", async () => {
+  it("POST /mahasiswa menambahkan data baru dengan ID 11 (201 Created)", async () => {
     const res = await request("POST", "/mahasiswa", {
-      nama: "Budi",
+      nama: "Rina Kartika",
       aktif: true,
       matkul: ["Pemrograman Web", "Jaringan Komputer"],
     });
     assert.equal(res.status, 201);
     assert.equal(res.body.status, "sukses");
-    assert.equal(res.body.data.id, 2);
-    assert.equal(res.body.data.nama, "Budi");
+    assert.equal(res.body.data.id, 11);
+    assert.equal(res.body.data.nama, "Rina Kartika");
     assert.deepEqual(res.body.data.matkul, ["Pemrograman Web", "Jaringan Komputer"]);
   });
 
@@ -135,7 +137,7 @@ describe("REST API Mahasiswa (Node.js + Express.js)", () => {
   });
 
   it("POST /mahasiswa mengembalikan 400 jika body JSON rusak", async () => {
-    const res = await request("POST", "/mahasiswa", '{"nama": "Budi"', {
+    const res = await request("POST", "/mahasiswa", '{"nama": "Rina"', {
       "Content-Type": "application/json",
     });
     assert.equal(res.status, 400);
@@ -200,14 +202,14 @@ describe("REST API Mahasiswa (Node.js + Express.js)", () => {
   });
 
   it("ID baru setelah DELETE tetap unik (tidak tabrakan)", async () => {
-    const created1 = await request("POST", "/mahasiswa", { nama: "Budi" });
-    assert.equal(created1.body.data.id, 2);
+    const created1 = await request("POST", "/mahasiswa", { nama: "Rina Kartika" });
+    assert.equal(created1.body.data.id, 11);
 
     await request("DELETE", "/mahasiswa/1");
 
-    const created2 = await request("POST", "/mahasiswa", { nama: "Citra" });
+    const created2 = await request("POST", "/mahasiswa", { nama: "Lukas Adi" });
     assert.equal(created2.status, 201);
-    assert.equal(created2.body.data.id, 3);
+    assert.equal(created2.body.data.id, 12);
   });
 
   it("Route tidak terdaftar mengembalikan 404 Not Found", async () => {

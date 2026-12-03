@@ -1,10 +1,11 @@
 # Belajar Express — REST API CRUD Mahasiswa
 
-Implementasi lengkap tugas **Pemrograman Web: Node.js, Express.js & REST API** sesuai materi slide perkuliahan, menggunakan **pnpm** sebagai *package manager* modern. Proyek ini mencakup **Praktik 1** (server dasar Express.js), **Praktik 2** (REST API `GET` & `POST` pada `/mahasiswa`), serta **Tugas** (penambahan endpoint `PUT` dan `DELETE` pada `/mahasiswa`, validasi input, penanganan status code HTTP, pengujian otomatis, dan koleksi Postman siap pakai).
+Implementasi lengkap tugas **Pemrograman Web: Node.js, Express.js & REST API** sesuai materi slide perkuliahan, menggunakan **pnpm** sebagai *package manager* modern. Proyek ini mencakup **Praktik 1** (server dasar Express.js), **Praktik 2** (REST API `GET` & `POST` pada `/mahasiswa`), serta **Tugas** (penambahan endpoint `PUT` dan `DELETE` pada `/mahasiswa`, 10 data awal mahasiswa, validasi input, penanganan status code HTTP, pengujian otomatis, dan koleksi Postman siap pakai).
 
 ## Fitur Utama
 
 - **CRUD Lengkap (`/mahasiswa`)**: Mendukung `GET` (semua & by ID), `POST` (tambah data), `PUT` (ubah data), dan `DELETE` (hapus data).
+- **10 Data Awal Mahasiswa (Seed Data)**: Sudah berisi 10 data mahasiswa lengkap (`id: 1` sampai `id: 10`) dengan variasi status `aktif` (`true`/`false`) dan daftar `matkul` sehingga langsung siap diuji.
 - **Arsitektur Modular & Clean**: Pemisahan tanggung jawab antara *entry point*, *app configuration*, *routes*, *controllers*, *data store*, dan *middlewares*.
 - **Manajemen Paket Modern dengan `pnpm`**: Menggunakan `pnpm-lock.yaml` dan field `packageManager` agar instalasi cepat, hemat ruang disk, dan konsisten di semua mesin.
 - **Penanganan HTTP Status Code Standar**: Mengembalikan `200 OK`, `201 Created`, `400 Bad Request`, `404 Not Found`, dan `500 Internal Server Error` secara akurat.
@@ -45,7 +46,7 @@ belajar-express/
 ├── src/
 │   ├── app.js                        # Konfigurasi Express, middleware, dan mounting route
 │   ├── data/
-│   │   └── mahasiswa.store.js        # Penyimpanan data sementara di memori (in-memory)
+│   │   └── mahasiswa.store.js        # Penyimpanan 10 data awal mahasiswa di memori (in-memory)
 │   ├── controllers/
 │   │   └── mahasiswa.controller.js   # Logika bisnis CRUD dan validasi payload
 │   ├── routes/
@@ -96,7 +97,7 @@ Base URL lokal: `http://localhost:3000`
 | Method | Endpoint | Operasi CRUD | Fungsi | Status Code |
 | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/` | - | Halaman root / cek status server | `200` |
-| `GET` | `/mahasiswa` | Read | Mengambil seluruh data mahasiswa | `200` |
+| `GET` | `/mahasiswa` | Read | Mengambil seluruh data mahasiswa (10 data awal) | `200` |
 | `GET` | `/mahasiswa/:id` | Read | Mengambil satu data mahasiswa berdasarkan ID | `200`, `400`, `404` |
 | `POST` | `/mahasiswa` | Create | Menambahkan data mahasiswa baru | `201`, `400` |
 | `PUT` | `/mahasiswa/:id` | Update | Memperbarui data mahasiswa berdasarkan ID | `200`, `400`, `404` |
@@ -124,20 +125,32 @@ Halo, Mahasiswa!
 ```
 
 #### 2. `GET /mahasiswa`
-Mengambil daftar seluruh mahasiswa.
+Mengambil daftar seluruh mahasiswa (tersedia 10 data awal dari ID `1` sampai `10`).
 
 - **Status:** `200 OK`
-- **Response:**
+- **Response (cuplikan):**
 ```json
 {
   "status": "sukses",
-  "jumlah": 1,
+  "jumlah": 10,
   "data": [
     {
       "id": 1,
       "nama": "Sari",
       "aktif": true,
       "matkul": ["Web", "Basis Data"]
+    },
+    {
+      "id": 2,
+      "nama": "Budi Santoso",
+      "aktif": true,
+      "matkul": ["Pemrograman Web", "Struktur Data", "Jaringan Komputer"]
+    },
+    {
+      "id": 10,
+      "nama": "Joko Susilo",
+      "aktif": true,
+      "matkul": ["Sistem Operasi", "Keamanan Siber"]
     }
   ]
 }
@@ -173,7 +186,7 @@ Menambahkan data mahasiswa baru. Field `nama` wajib diisi; `aktif` (default `tru
 - **Request Body:**
 ```json
 {
-  "nama": "Budi",
+  "nama": "Rina Kartika",
   "aktif": true,
   "matkul": ["Pemrograman Web", "Basis Data"]
 }
@@ -184,8 +197,8 @@ Menambahkan data mahasiswa baru. Field `nama` wajib diisi; `aktif` (default `tru
   "status": "sukses",
   "pesan": "Data mahasiswa berhasil ditambahkan",
   "data": {
-    "id": 2,
-    "nama": "Budi",
+    "id": 11,
+    "nama": "Rina Kartika",
     "aktif": true,
     "matkul": ["Pemrograman Web", "Basis Data"]
   }
@@ -227,8 +240,8 @@ Menghapus data mahasiswa berdasarkan `id`.
   "status": "sukses",
   "pesan": "Data mahasiswa berhasil dihapus",
   "data": {
-    "id": 2,
-    "nama": "Budi",
+    "id": 11,
+    "nama": "Rina Kartika",
     "aktif": true,
     "matkul": ["Pemrograman Web", "Basis Data"]
   }
@@ -250,29 +263,29 @@ Menghapus data mahasiswa berdasarkan `id`.
 ### 2. Menggunakan `curl` di Terminal
 
 ```bash
-# GET semua mahasiswa (200 OK)
+# GET semua mahasiswa — 10 data awal (200 OK)
 curl -i http://localhost:3000/mahasiswa
 
 # GET satu mahasiswa (200 OK)
 curl -i http://localhost:3000/mahasiswa/1
 
-# POST tambah mahasiswa baru (201 Created)
+# POST tambah mahasiswa baru — ID 11 (201 Created)
 curl -i -X POST http://localhost:3000/mahasiswa \
   -H "Content-Type: application/json" \
-  -d '{"nama":"Budi","aktif":true,"matkul":["Pemrograman Web"]}'
+  -d '{"nama":"Rina Kartika","aktif":true,"matkul":["Pemrograman Web"]}'
 
 # PUT ubah data mahasiswa ID 1 (200 OK)
 curl -i -X PUT http://localhost:3000/mahasiswa/1 \
   -H "Content-Type: application/json" \
   -d '{"nama":"Sari Dewi","aktif":true,"matkul":["Web","Basis Data"]}'
 
-# DELETE hapus mahasiswa ID 2 (200 OK)
-curl -i -X DELETE http://localhost:3000/mahasiswa/2
+# DELETE hapus mahasiswa ID 11 (200 OK)
+curl -i -X DELETE http://localhost:3000/mahasiswa/11
 ```
 
 ### 3. Pengujian Otomatis (`pnpm test`)
 
-Seluruh 17 skenario pengujian (termasuk validasi `200`, `201`, `400`, `404`, JSON rusak, dan keunikan ID setelah penghapusan) dapat diverifikasi kapan saja dengan:
+Seluruh 17 skenario pengujian (termasuk validasi 10 data awal, `200`, `201`, `400`, `404`, JSON rusak, dan keunikan ID setelah penghapusan) dapat diverifikasi kapan saja dengan:
 
 ```bash
 pnpm test
@@ -290,7 +303,7 @@ pnpm test
    git init -b main
    git add .
    git status
-   git commit -m "feat: implementasi REST API CRUD Mahasiswa dengan pnpm (GET, POST, PUT, DELETE)"
+   git commit -m "feat: implementasi REST API CRUD Mahasiswa dengan pnpm dan 10 data awal"
    ```
 3. **Buat repository kosong di GitHub** (misalnya `belajar-express` tanpa mencentang *Add a README file*), lalu hubungkan dan push:
    ```bash

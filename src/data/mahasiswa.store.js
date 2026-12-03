@@ -10,14 +10,71 @@ const INITIAL_DATA = [
     aktif: true,
     matkul: ["Web", "Basis Data"],
   },
+  {
+    id: 2,
+    nama: "Budi Santoso",
+    aktif: true,
+    matkul: ["Pemrograman Web", "Struktur Data", "Jaringan Komputer"],
+  },
+  {
+    id: 3,
+    nama: "Citra Lestari",
+    aktif: true,
+    matkul: ["Basis Data", "Rekayasa Perangkat Lunak"],
+  },
+  {
+    id: 4,
+    nama: "Dimas Pratama",
+    aktif: false,
+    matkul: ["Sistem Operasi", "Jaringan Komputer"],
+  },
+  {
+    id: 5,
+    nama: "Eka Putri",
+    aktif: true,
+    matkul: ["Pemrograman Web", "Kecerdasan Buatan", "Basis Data"],
+  },
+  {
+    id: 6,
+    nama: "Fajar Nugroho",
+    aktif: true,
+    matkul: ["Keamanan Siber", "Jaringan Komputer"],
+  },
+  {
+    id: 7,
+    nama: "Gita Maharani",
+    aktif: true,
+    matkul: ["Pemrograman Mobile", "Pemrograman Web"],
+  },
+  {
+    id: 8,
+    nama: "Hendra Wijaya",
+    aktif: false,
+    matkul: ["Struktur Data", "Algoritma"],
+  },
+  {
+    id: 9,
+    nama: "Indah Permata",
+    aktif: true,
+    matkul: ["Rekayasa Perangkat Lunak", "Basis Data", "Pemrograman Web"],
+  },
+  {
+    id: 10,
+    nama: "Joko Susilo",
+    aktif: true,
+    matkul: ["Sistem Operasi", "Keamanan Siber"],
+  },
 ];
 
-let mahasiswaList = INITIAL_DATA.map((item) => ({
-  ...item,
-  matkul: [...item.matkul],
-}));
+function cloneInitialData() {
+  return INITIAL_DATA.map((item) => ({
+    ...item,
+    matkul: [...item.matkul],
+  }));
+}
 
-let nextId = 2;
+let mahasiswaList = cloneInitialData();
+let nextId = INITIAL_DATA.length + 1;
 
 function getAll() {
   return mahasiswaList;
@@ -61,11 +118,8 @@ function remove(id) {
 }
 
 function reset() {
-  mahasiswaList = INITIAL_DATA.map((item) => ({
-    ...item,
-    matkul: [...item.matkul],
-  }));
-  nextId = 2;
+  mahasiswaList = cloneInitialData();
+  nextId = INITIAL_DATA.length + 1;
 }
 
 module.exports = {
